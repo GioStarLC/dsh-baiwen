@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>百问 · DSH client harness</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: -apple-system, "PingFang SC", sans-serif; background: #eef1f6; color: #1b2029; display: grid; place-items: center; }
+  .shell { width: min(980px, calc(100vw - 40px)); height: min(720px, calc(100vh - 40px)); display: flex; flex-direction: column; border: 1px solid #e3e7ee; border-radius: 16px; background: #fff; box-shadow: 0 30px 80px -50px rgba(15,23,42,.5); overflow: hidden; }
+  .head { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #eef0f4; font-size: 11px; color: #7a8290; }
+  .head b { color: #3a424f; font-weight: 600; }
+  .head .spacer { flex: 1; }
+  .head button { height: 26px; padding: 0 9px; border: 1px solid #e1e5ec; border-radius: 7px; background: #fff; color: #5b6472; font: inherit; font-size: 10px; cursor: pointer; }
+  .body { flex: 1; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; color: #5f6876; font-size: 12px; line-height: 1.7; }
+  .body .u { align-self: flex-end; max-width: 460px; padding: 9px 12px; border-radius: 12px 12px 4px 12px; background: #f0f4ff; color: #3f4d68; }
+  .composer { margin: 0 20px 18px; border: 1px solid #dfe4ec; border-radius: 13px; padding: 10px 11px 8px; display: flex; flex-direction: column; gap: 8px; }
+  .composer .ph { font-size: 11px; color: #a6adb8; }
+  .composer .row { display: flex; align-items: center; gap: 7px; }
+  .composer .mode { height: 22px; padding: 0 7px; display: flex; align-items: center; border: 1px solid #e8ebf0; border-radius: 6px; font-size: 9px; color: #8b93a0; }
+  .composer .send { margin-left: auto; width: 24px; height: 24px; border-radius: 6px; background: #2f5fe0; color: #fff; display: grid; place-items: center; font-size: 12px; }
+  #status { position: fixed; left: 12px; bottom: 12px; max-width: 520px; max-height: 160px; overflow: auto; padding: 9px 11px; border: 1px solid #dfe4ec; border-radius: 9px; background: rgba(255,255,255,.94); color: #6f7683; font: 10px/1.6 ui-monospace, Menlo, monospace; box-shadow: 0 8px 20px -14px #000; }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="head"><b>DeepSeek Harness</b><span>· 百问 client harness</span><span class="spacer"></span><button id="open">打开研究台</button></div>
+    <div class="body">
+      <div class="u">帮我看一下紫金矿业，买之前还要补哪些问题？</div>
+      <div>这是 DSH 客户端二进制的测试壳：真实的「百问」overlay 与输入框胶囊由插件自己注册。下面一行有本地演示档案。</div>
+    </div>
+    <div class="composer">
+      <div class="ph">给 DSH 发消息…</div>
+      <div class="row"><span style="color:#a6adb8;font-size:14px">＋</span><span class="mode">自动</span><span id="chip-root"></span><span class="send">↑</span></div>
+    </div>
+  </div>
+  <div id="chrome-root"></div>
+  <div id="status"></div>
+  <script src="harness.js"></script>
+</body>
+</html>

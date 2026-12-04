@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>百问 · DSH 入口</title>
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<div class="dark-stage">
+  <aside class="dark-side">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="dark-brand"><span class="mark">D</span><b>DeepSeek Harness</b></div>
+    <div class="new-chat"><span class="plus">＋</span>新会话</div>
+    <div class="side-label">今天</div>
+    <div class="side-item active"><span class="ic"></span><span>中国神华 · 现金流与分红</span></div>
+    <div class="side-item"><span class="ic"></span><span>可转债轮动记录</span></div>
+    <div class="side-item"><span class="ic"></span><span>周复盘 · 12-01</span></div>
+    <div class="side-label">更早</div>
+    <div class="side-item"><span class="ic"></span><span>长江电力 · 股息与资本开支</span></div>
+    <div class="side-item"><span class="ic"></span><span>煤炭行业供需笔记</span></div>
+    <div class="side-bottom">
+      <div class="side-item"><span class="ic"></span><span>插件</span></div>
+      <div class="side-item"><span class="ic"></span><span>设置</span></div>
+    </div>
+  </aside>
+
+  <main class="dark-main">
+    <div class="dark-top">
+      <span class="title">中国神华 · 现金流与分红</span>
+      <span class="sep">/</span>
+      <span class="crumb">601088</span>
+      <div class="dark-top-right">
+        <div class="model-chip"><span class="dot"></span>DeepSeek V4.1</div>
+      </div>
+    </div>
+
+    <div class="chat">
+      <div class="chat-inner">
+        <div class="msg-user">帮我看一下中国神华近 5 年的经营现金流和分红。</div>
+        <div class="msg-ai">
+          <div class="who"><i></i>DeepSeek</div>
+          <p>先看三个数：<span class="num">经营现金流 / 净利润</span>、<span class="num">资本开支 / 折旧</span>、<span class="num">分红 / 自由现金流</span>。中国神华 2021–2025 年经营现金流合计约 <span class="num">2,340 亿</span>，资本开支约 <span class="num">1,180 亿</span>，分红约 <span class="num">1,020 亿</span>。</p>
+          <p>现金流能覆盖分红和资本开支，但煤价下行之后，经营现金流在收窄。下一步值得拆的是毛利率：<span class="hl">是煤价的问题，还是竞争力的问题。</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="composer">
+        <div class="composer-input">给 DSH 发消息…</div>
+        <div class="composer-row">
+          <div class="c-btn">＋</div>
+          <div class="mode-chip">自动</div>
+          <div class="baiwen-chip">
+            <div class="ring" style="--p:48"></div>
+            百问<span class="n">48 / 100</span>
+          </div>
+          <div class="composer-right">
+            <div class="send">↑</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="popover">
+      <div class="pop-head">
+        <div class="ring" style="--p:48"><span>48</span></div>
+        <div>
+          <div class="pop-name">中国神华</div>
+          <div class="pop-sub"><span class="code">601088</span><span style="font-size:9px;color:#6f7886">今天 +6</span></div>
+        </div>
+        <button class="pop-close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="pop-kicker">护城河 · 第 22 问</div>
+      <div class="pop-q">过去 5 年，公司的毛利率是否稳定高于同业？凭什么？</div>
+      <div class="pop-verdicts">
+        <div class="pop-verdict on">是</div>
+        <div class="pop-verdict">否</div>
+        <div class="pop-verdict">不确定</div>
+        <div class="pop-verdict">不适用</div>
+      </div>
+      <div class="pop-note">毛利率 32.1% → 28.4%，但比同业仍高 8–10 个百分点。</div>
+      <div class="pop-foot">
+        <div class="pop-today">今日 6/10<div class="dots" data-dots="6,10"></div></div>
+        <div class="spacer"></div>
+        <div class="pop-skip">跳过</div>
+        <div class="pop-open">展开研究台 ↗</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="mock.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# dsh-baiwen bundle patch
+#
+# One plugin row, zero configuration: the 100 questions and the demo subject
+# live in the plugin; the local record is created on first use.
+- insert:
+    - id: baiwen
+      name: dsh-baiwen

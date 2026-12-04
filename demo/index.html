@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百问 · 紫金矿业演示</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(900px 600px at 20% 0%, #f7f8fb, #e7ebf2);
+    color: #1b2029;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  .demo-window {
+    width: min(1120px, 100%);
+    height: min(760px, calc(100vh - 48px));
+    display: flex;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: #fff;
+    box-shadow: 0 40px 100px -50px rgba(15, 23, 42, 0.5);
+  }
+  .demo-side {
+    flex: 0 0 220px;
+    padding: 18px 12px;
+    border-right: 1px solid #edf0f4;
+    background: #fafbfc;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .demo-brand { display: flex; align-items: center; gap: 8px; padding: 0 8px 16px; font-size: 12px; font-weight: 600; color: #3a424f; }
+  .demo-brand i { width: 18px; height: 18px; border-radius: 5px; background: #1b2029; color: #fff; font-style: normal; display: grid; place-items: center; font-size: 10px; }
+  .demo-side .item { padding: 8px 9px; border-radius: 7px; font-size: 11px; color: #7a8290; }
+  .demo-side .item.active { background: #eef3ff; color: #3157c8; font-weight: 600; }
+  .demo-side .note { margin-top: auto; padding: 10px; border: 1px solid #edf0f4; border-radius: 9px; background: #fff; font-size: 9.5px; line-height: 1.55; color: #8b93a0; }
+  .demo-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .demo-top { height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid #edf0f4; font-size: 11px; color: #7a8290; }
+  .demo-top b { color: #3a424f; font-weight: 600; }
+  .demo-top .spacer { flex: 1; }
+  .demo-top button { height: 26px; padding: 0 9px; border: 1px solid #e1e5ec; border-radius: 7px; background: #fff; color: #5b6472; font: inherit; font-size: 10px; cursor: pointer; }
+  .demo-top button:hover { border-color: #cbd3e0; }
+  .demo-chat { flex: 1; padding: 26px 34px; display: flex; flex-direction: column; gap: 18px; overflow: auto; }
+  .demo-user { align-self: flex-end; max-width: 460px; padding: 10px 12px; border-radius: 12px 12px 4px 12px; background: #f0f4ff; color: #3f4d68; font-size: 11.5px; line-height: 1.6; }
+  .demo-ai { max-width: 560px; font-size: 11.5px; line-height: 1.75; color: #5f6876; }
+  .demo-ai b { display: block; margin-bottom: 5px; font-size: 9px; color: #8b93a0; font-weight: 500; }
+  .demo-composer-wrap { padding: 0 26px 22px; }
+  .demo-composer { border: 1px solid #dfe4ec; border-radius: 14px; background: #fff; padding: 11px 12px 8px; box-shadow: 0 10px 30px -22px rgba(15, 23, 42, 0.35); }
+  .demo-composer .ph { font-size: 11.5px; color: #a6adb8; padding: 0 2px 9px; }
+  .demo-composer-row { display: flex; align-items: center; gap: 7px; }
+  .demo-composer-row .mode { height: 22px; display: flex; align-items: center; padding: 0 7px; border: 1px solid #e8ebf0; border-radius: 6px; font-size: 9px; color: #8b93a0; }
+  .demo-composer-row .send { margin-left: auto; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: #2f5fe0; color: #fff; font-size: 12px; }
+  .demo-hint { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); padding: 6px 11px; border: 1px solid #dfe4ec; border-radius: 999px; background: rgba(255,255,255,.9); color: #7a8290; font-size: 10px; box-shadow: 0 6px 18px -10px rgba(15,23,42,.25); pointer-events: none; }
+</style>
+</head>
+<body>
+  <div class="demo-hint">关掉研究台后，点底部输入框左侧的「百问」可以重新打开</div>
+  <div class="demo-window">
+    <aside class="demo-side">
+      <div class="demo-brand"><i>百</i>DeepSeek Harness</div>
+      <div class="item active">紫金矿业 · 100 问</div>
+      <div class="item">新会话</div>
+      <div class="item">可转债轮动记录</div>
+      <div class="item">周复盘 · 12-01</div>
+      <div class="note"><b>这是演示页。</b><br>真实插件在 DSH 的输入框左侧出现；这里用同样的组件和本地档案跑一遍。</div>
+    </aside>
+    <main class="demo-main">
+      <div class="demo-top">
+        <b>紫金矿业 · 100 问</b><span>/ 601899</span>
+        <span class="spacer" />
+        <button onclick="window.baiwenOpen && window.baiwenOpen()">打开研究台</button>
+        <button onclick="window.baiwenReset && window.baiwenReset()">重置演示</button>
+      </div>
+      <div class="demo-chat">
+        <div class="demo-user">帮我看一下紫金矿业，买之前还要补哪些问题？</div>
+        <div class="demo-ai"><b>DSH</b>你已经在「百问」里答了 48 问。先补护城河和财务里的红标：应收账款增速、审计意见。答满 100 问、把红标解释完，再写决策卡。</div>
+        <div class="demo-user">它现在的毛利率在行业里算什么水平？</div>
+        <div class="demo-ai"><b>DSH</b>先把“毛利率”拆成金、铜两条线，再看自产矿占比和单位成本。别只看一年高低，要看 5 年里和同业的差距有没有收窄。</div>
+      </div>
+      <div class="demo-composer-wrap">
+        <div class="demo-composer">
+          <div class="ph">给 DSH 发消息…</div>
+          <div class="demo-composer-row">
+            <span style="font-size:15px;color:#a6adb8">＋</span>
+            <span class="mode">自动</span>
+            <span id="demo-chip"></span>
+            <span class="send">↑</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="demo-overlay"></div>
+  <script src="demo.js"></script>
+</body>
+</html>
